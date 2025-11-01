@@ -7,7 +7,7 @@ const DB_FINANCIAL_YEARS = ['2024-2025', '2023-2024'];
 
 // Cache TTL settings (in seconds)
 const CACHE_TTL = {
-  DB_DATA: 3600,        // 1 hour for DB data (recent data)
+  DB_DATA: 7200,        // 2 hours for DB data (recent data)
   API_DATA: 86400,      // 24 hours for API data (historical data, changes less frequently)
   STATE_AVERAGE: 7200,  // 2 hours for state averages
 };
@@ -266,44 +266,46 @@ export async function GET(
       latestKpis = latestKpisResult.rows[0];
       const stateCode = latestKpis.state_code;
 
-      const historicalDataResult = await pool.query(
-        `
-        SELECT 
-          fin_year, month, families_worked, total_person_days, on_time_payment_percent,
-          total_expenditure, completed_works, ongoing_works, hundred_day_completion_rate,
-          households_completed_100_days, percent_women, percent_sc, percent_st, created_at
-        FROM district_monthly_performance 
-        WHERE district_code = $1 AND fin_year = $2
-        ORDER BY 
-          CASE month
-            WHEN 'Apr' THEN 1 WHEN 'May' THEN 2 WHEN 'Jun' THEN 3
-            WHEN 'July' THEN 4 WHEN 'Aug' THEN 5 WHEN 'Sep' THEN 6
-            WHEN 'Oct' THEN 7 WHEN 'Nov' THEN 8 WHEN 'Dec' THEN 9
-            WHEN 'Jan' THEN 10 WHEN 'Feb' THEN 11 WHEN 'Mar' THEN 12
-          END ASC
-        `,
-        [districtCode, requestedFinYear]
-      );
-
-      const stateAverageDataResult = await pool.query(
-        `
-        SELECT 
-          fin_year, month, avg_families_worked, avg_total_person_days,
-          avg_on_time_payment_percent, avg_total_expenditure, avg_completed_works,
-          avg_ongoing_works, avg_hundred_day_completion_rate, avg_households_completed_100_days,
-          avg_percent_women, avg_percent_sc, avg_percent_st, created_at
-        FROM state_monthly_averages 
-        WHERE state_code = $1 AND fin_year = $2
-        ORDER BY 
-          CASE month
-            WHEN 'Apr' THEN 1 WHEN 'May' THEN 2 WHEN 'Jun' THEN 3
-            WHEN 'July' THEN 4 WHEN 'Aug' THEN 5 WHEN 'Sep' THEN 6
-            WHEN 'Oct' THEN 7 WHEN 'Nov' THEN 8 WHEN 'Dec' THEN 9
-            WHEN 'Jan' THEN 10 WHEN 'Feb' THEN 11 WHEN 'Mar' THEN 12
-          END ASC
-        `,
-        [stateCode, requestedFinYear]
-      );
+      // ⚡ Run both queries in parallel for 2x speed improvement
+      const [historicalDataResult, stateAverageDataResult] = await Promise.all([
+        pool.query(
+          `
+          SELECT 
+            fin_year, month, families_worked, total_person_days, on_time_payment_percent,
+            total_expenditure, completed_works, ongoing_works, hundred_day_completion_rate,
+            households_completed_100_days, percent_women, percent_sc, percent_st, created_at
+          FROM district_monthly_performance 
+          WHERE district_code = $1 AND fin_year = $2
+          ORDER BY 
+            CASE month
+              WHEN 'Apr' THEN 1 WHEN 'May' THEN 2 WHEN 'Jun' THEN 3
+              WHEN 'July' THEN 4 WHEN 'Aug' THEN 5 WHEN 'Sep' THEN 6
+              WHEN 'Oct' THEN 7 WHEN 'Nov' THEN 8 WHEN 'Dec' THEN 9
+              WHEN 'Jan' THEN 10 WHEN 'Feb' THEN 11 WHEN 'Mar' THEN 12
+            END ASC
+          `,
+          [districtCode, requestedFinYear]
+        ),
+        pool.query(
+          `
+          SELECT 
+            fin_year, month, avg_families_worked, avg_total_person_days,
+            avg_on_time_payment_percent, avg_total_expenditure, avg_completed_works,
+            avg_ongoing_works, avg_hundred_day_completion_rate, avg_households_completed_100_days,
+            avg_percent_women, avg_percent_sc, avg_percent_st, created_at
+          FROM state_monthly_averages 
+          WHERE state_code = $1 AND fin_year = $2
+          ORDER BY 
+            CASE month
+              WHEN 'Apr' THEN 1 WHEN 'May' THEN 2 WHEN 'Jun' THEN 3
+              WHEN 'July' THEN 4 WHEN 'Aug' THEN 5 WHEN 'Sep' THEN 6
+              WHEN 'Oct' THEN 7 WHEN 'Nov' THEN 8 WHEN 'Dec' THEN 9
+              WHEN 'Jan' THEN 10 WHEN 'Feb' THEN 11 WHEN 'Mar' THEN 12
+            END ASC
+          `,
+          [stateCode, requestedFinYear]
+        )
+      ]);
 
       historicalData = historicalDataResult.rows;
       stateAverageData = stateAverageDataResult.rows;

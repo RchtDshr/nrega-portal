@@ -13,6 +13,8 @@ if (!process.env.DATABASE_URL) {
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
+  max: 20, // Increase connection pool size for better concurrency
+  min: 5, // Keep minimum connections warm
   idleTimeoutMillis: 30000, // close idle clients after 30s
   connectionTimeoutMillis: 10000, // 10s connection timeout
 });

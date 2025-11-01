@@ -86,6 +86,7 @@ function DashboardContent() {
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [selectedFinYear, setSelectedFinYear] = useState<string>('2024-2025'); // Default to latest FY
   const [isLoadingFY, setIsLoadingFY] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('Connecting to database...');
 
   // Financial years - last 2 in DB, older ones available via API
   const AVAILABLE_FY = [
@@ -109,9 +110,29 @@ function DashboardContent() {
 
   const fetchDashboardData = async () => {
     setIsLoadingFY(true);
+    setLoadingMessage('Checking cache...');
+    
     try {
+      // Show different messages during loading
+      const messageTimer = setTimeout(() => {
+        setLoadingMessage('Fetching district data...');
+      }, 500);
+      
+      const messageTimer2 = setTimeout(() => {
+        setLoadingMessage('Loading performance metrics...');
+      }, 1500);
+      
+      const messageTimer3 = setTimeout(() => {
+        setLoadingMessage('This may take a moment for first-time load...');
+      }, 3000);
+      
       const response = await fetch(`/api/dashboard/${districtCode}?fin_year=${selectedFinYear}`);
       const data = await response.json();
+      
+      // Clear all timers
+      clearTimeout(messageTimer);
+      clearTimeout(messageTimer2);
+      clearTimeout(messageTimer3);
       
       if (data.success) {
         setDashboardData(data.data);
@@ -125,6 +146,7 @@ function DashboardContent() {
     } finally {
       setLoading(false);
       setIsLoadingFY(false);
+      setLoadingMessage('Connecting to database...');
     }
   };
 
@@ -136,9 +158,15 @@ function DashboardContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-          <p className="text-gray-700 font-medium text-sm">Loading dashboard data...</p>
+        <div className="text-center max-w-md">
+          <div className="w-16 h-16 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-900 font-semibold text-base mb-2">Loading Dashboard</p>
+          <p className="text-gray-600 text-sm mb-1">{loadingMessage}</p>
+          <p className="text-gray-500 text-xs mt-3">
+            {selectedFinYear === '2024-2025' || selectedFinYear === '2023-2024' 
+              ? 'Loading from database...' 
+              : 'Fetching from external API (may take longer)...'}
+          </p>
         </div>
       </div>
     );
