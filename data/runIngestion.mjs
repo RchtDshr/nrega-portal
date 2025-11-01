@@ -1,12 +1,24 @@
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({ path: ".env.local" }); // Load from .env.local instead of .env
+dotenv.config(); // Fallback to .env
 
 import pg from "pg";
 const { Pool } = pg;
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({ 
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false // Required for Render and most cloud Postgres
+  },
+  max: 10, // Maximum pool size
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+});
 
-const API_URL = `https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722?format=json&api-key=${process.env.DATA_GOV_API_KEY}`;
+// Only fetch last 2 financial years to keep DB lean
+// Current FY 2024-2025 and previous FY 2023-2024
+const FINANCIAL_YEARS = ['2024-2025', '2023-2024'];
+const API_BASE_URL = `https://api.data.gov.in/resource/ee03643a-ee4c-48c2-ac30-9f2ff26ab722`;
 const BATCH_SIZE = 1000;
 const FETCH_TIMEOUT = 30000; // 30 seconds timeout
 
@@ -235,109 +247,119 @@ async function calculateAllKPIsForBatch() {
 async function fetchAndStoreAllData() {
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   console.log("🚀 MGNREGA Data Ingestion & KPI Calculation Pipeline");
-  console.log("⚡ Ultra-Fast Mode: Processing all 60K+ records");
+  console.log("📅 Fetching Last 2 Financial Years: 2024-2025, 2023-2024");
+  console.log("💡 Older data will be fetched directly from API when needed");
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
   
-  let offset = 0;
   let totalRecordsReceived = 0;
   let totalIngested = 0;
   let totalKPIsCalculated = 0;
-  let batchNumber = 0;
-  let consecutiveEmptyBatches = 0;
 
-  while (true) {
-    const url = `${API_URL}&limit=${BATCH_SIZE}&offset=${offset}`;
+  // Process each financial year separately
+  for (const finYear of FINANCIAL_YEARS) {
+    console.log(`\n🗓️  Processing Financial Year: ${finYear}`);
+    console.log("─".repeat(60));
     
-    try {
-      batchNumber++;
-      console.log(`\n📡 Batch ${batchNumber}: Fetching ${BATCH_SIZE} records (offset ${offset})...`);
-      
-      // Use fetch with timeout
-      const res = await fetchWithTimeout(url);
-      
-      if (!res.ok) {
-        console.log(`   └─ ⚠️  HTTP ${res.status}: ${res.statusText}`);
-        offset += BATCH_SIZE;
-        continue;
-      }
-      
-      const data = await res.json();
-      const records = data?.records ?? [];
-      
-      // Check for empty batches
-      if (records.length === 0) {
-        consecutiveEmptyBatches++;
-        console.log(`   └─ ⚠️  Empty batch (${consecutiveEmptyBatches}/2)`);
-        if (consecutiveEmptyBatches >= 2) {
-          console.log(`\n✅ API has no more data to fetch\n`);
-          break;
-        }
-        offset += BATCH_SIZE;
-        continue;
-      }
+    let offset = 0;
+    let batchNumber = 0;
+    let consecutiveEmptyBatches = 0;
+    let fyRecordsReceived = 0;
+    let fyIngested = 0;
 
-      consecutiveEmptyBatches = 0;
-      totalRecordsReceived += records.length;
-      console.log(`   └─ ✅ Received ${records.length} records from API`);
+    while (true) {
+      // Build URL with fin_year filter
+      const url = `${API_BASE_URL}?format=json&api-key=${process.env.DATA_GOV_API_KEY}&filters[fin_year]=${finYear}&limit=${BATCH_SIZE}&offset=${offset}`;
       
-      // 🆕 Store records
-      const insertedCount = await ingestData(records);
-      totalIngested += insertedCount;
-      
-      const duplicateCount = records.length - insertedCount;
-      
-      console.log(`   └─ ✅ Inserted: ${insertedCount} new | Skipped: ${duplicateCount} duplicates`);
-      
-      // ⚡ FAST MODE: Skip KPI calculation if 100% duplicates
-      if (insertedCount === 0) {
-        console.log(`   └─ ⚡ Fast-forward (all duplicates)`);
+      try {
+        batchNumber++;
+        console.log(`\n📡 Batch ${batchNumber} (${finYear}): Fetching ${BATCH_SIZE} records (offset ${offset})...`);
         
-        // Show progress summary every 10 batches to reduce console spam
-        if (batchNumber % 10 === 0) {
-          console.log(`\n� Progress: ${batchNumber} batches | ${totalRecordsReceived} received | ${totalIngested} stored | ${totalKPIsCalculated} KPIs\n`);
+        // Use fetch with timeout
+        const res = await fetchWithTimeout(url);
+        
+        if (!res.ok) {
+          console.log(`   └─ ⚠️  HTTP ${res.status}: ${res.statusText}`);
+          
+          // If 403, the API key might be invalid or endpoint changed
+          if (res.status === 403) {
+            console.error(`   └─ ❌ Access forbidden. Check API key or endpoint.`);
+            break; // Stop trying this FY
+          }
+          
+          offset += BATCH_SIZE;
+          continue;
+        }
+        
+        const data = await res.json();
+        const records = data?.records ?? [];
+        
+        // Check for empty batches
+        if (records.length === 0) {
+          consecutiveEmptyBatches++;
+          console.log(`   └─ ⚠️  Empty batch (${consecutiveEmptyBatches}/2)`);
+          if (consecutiveEmptyBatches >= 2) {
+            console.log(`   └─ ✅ No more data for ${finYear}\n`);
+            break;
+          }
+          offset += BATCH_SIZE;
+          continue;
+        }
+
+        consecutiveEmptyBatches = 0;
+        fyRecordsReceived += records.length;
+        totalRecordsReceived += records.length;
+        console.log(`   └─ ✅ Received ${records.length} records from API`);
+        
+        // Store records
+        const insertedCount = await ingestData(records);
+        fyIngested += insertedCount;
+        totalIngested += insertedCount;
+        
+        const duplicateCount = records.length - insertedCount;
+        
+        console.log(`   └─ ✅ Inserted: ${insertedCount} new | Skipped: ${duplicateCount} duplicates`);
+        
+        // Skip KPI calculation if 100% duplicates
+        if (insertedCount === 0) {
+          console.log(`   └─ ⚡ Fast-forward (all duplicates)`);
+          offset += BATCH_SIZE;
+          continue;
+        }
+        
+        // Calculate KPIs only for batches with new data
+        console.log(`   🧮 Calculating KPIs...`);
+        try {
+          const kpiCount = await calculateAllKPIsForBatch();
+          totalKPIsCalculated += kpiCount;
+          console.log(`   └─ ✅ KPIs updated: ${kpiCount} district-months`);
+        } catch (err) {
+          console.error(`   └─ ⚠️  KPI calculation failed: ${err.message}`);
         }
         
         offset += BATCH_SIZE;
-        continue; // Skip to next batch immediately
-      }
-      
-      // 🆕 Calculate KPIs only for batches with new data
-      console.log(`🧮 Calculating KPIs...`);
-      try {
-        const kpiCount = await calculateAllKPIsForBatch();
-        totalKPIsCalculated += kpiCount;
-        console.log(`   └─ ✅ KPIs updated: ${kpiCount} district-months`);
+        
       } catch (err) {
-        console.error(`   └─ ⚠️  KPI calculation failed: ${err.message}`);
-      }
-      
-      // Show progress summary every 10 batches or when significant data inserted
-      if (batchNumber % 10 === 0 || insertedCount > 100) {
-        console.log(`\n📊 Progress: ${batchNumber} batches | ${totalRecordsReceived} received | ${totalIngested} stored | ${totalKPIsCalculated} KPIs\n`);
-      }
-      
-      offset += BATCH_SIZE;
-      
-    } catch (err) {
-      if (err.name === 'AbortError') {
-        console.error(`\n⏱️  Timeout at batch ${batchNumber} - API took too long to respond`);
+        if (err.name === 'AbortError') {
+          console.error(`\n⏱️  Timeout at batch ${batchNumber} - API took too long to respond`);
+          console.log(`   Skipping to next batch...\n`);
+          offset += BATCH_SIZE;
+          continue;
+        }
+        
+        console.error(`\n❌ Error at batch ${batchNumber}: ${err.message}`);
         console.log(`   Skipping to next batch...\n`);
         offset += BATCH_SIZE;
-        continue; // Try next batch instead of stopping
+        
+        consecutiveEmptyBatches++;
+        if (consecutiveEmptyBatches >= 5) {
+          console.log(`\n🛑 Too many consecutive errors for ${finYear}. Moving to next FY.\n`);
+          break;
+        }
+        continue;
       }
-      
-      console.error(`\n❌ Error at batch ${batchNumber}: ${err.message}`);
-      console.log(`   Skipping to next batch...\n`);
-      offset += BATCH_SIZE;
-      
-      // Only stop after 5 consecutive errors
-      consecutiveEmptyBatches++;
-      if (consecutiveEmptyBatches >= 5) {
-        console.log(`\n🛑 Too many consecutive errors. Stopping pipeline.\n`);
-        break;
-      }
-      continue;
     }
+    
+    console.log(`\n✅ Completed ${finYear}: ${fyRecordsReceived} received, ${fyIngested} stored\n`);
   }
 
   // Final summary

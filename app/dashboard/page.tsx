@@ -68,6 +68,7 @@ interface DashboardData {
     financial_year: string;
     district_months_available: number;
     state_months_available: number;
+    data_source?: string; // 'database' or 'external_api'
     note: string;
   };
 }
@@ -83,6 +84,17 @@ function DashboardContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  const [selectedFinYear, setSelectedFinYear] = useState<string>('2024-2025'); // Default to latest FY
+  const [isLoadingFY, setIsLoadingFY] = useState(false);
+
+  // Financial years - last 2 in DB, older ones available via API
+  const AVAILABLE_FY = [
+    { value: '2024-2025', label: '2024-2025 (Latest)', inDB: true },
+    { value: '2023-2024', label: '2023-2024', inDB: true },
+    { value: '2022-2023', label: '2022-2023', inDB: false },
+    { value: '2021-2022', label: '2021-2022', inDB: false },
+    { value: '2020-2021', label: '2020-2021', inDB: false },
+  ];
 
   // Use data from API if available, otherwise use URL params
   const districtName = dashboardData?.latestKpis.district_name || districtNameParam;
@@ -93,15 +105,17 @@ function DashboardContent() {
       fetchDashboardData();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [districtCode]);
+  }, [districtCode, selectedFinYear]); // Re-fetch when FY changes
 
   const fetchDashboardData = async () => {
+    setIsLoadingFY(true);
     try {
-      const response = await fetch(`/api/dashboard/${districtCode}`);
+      const response = await fetch(`/api/dashboard/${districtCode}?fin_year=${selectedFinYear}`);
       const data = await response.json();
       
       if (data.success) {
         setDashboardData(data.data);
+        setError(null);
       } else {
         setError(data.message || 'Failed to fetch dashboard data');
       }
@@ -110,7 +124,13 @@ function DashboardContent() {
       setError('Failed to load dashboard data. Please try again.');
     } finally {
       setLoading(false);
+      setIsLoadingFY(false);
     }
+  };
+
+  const handleFinYearChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedFinYear(e.target.value);
+    setIsLoadingFY(true);
   };
 
   if (loading) {
@@ -135,6 +155,22 @@ function DashboardContent() {
           </div>
           <h3 className="text-xl font-bold text-gray-900 mb-2">Error Loading Data</h3>
           <p className="text-gray-600 mb-4">{error}</p>
+          
+          {/* Helpful suggestion if error mentions "No data available" */}
+          {error && error.includes('No data available') && selectedFinYear === '2023-2024' && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4 text-left">
+              <p className="text-sm text-blue-800 mb-2">
+                <strong>💡 Tip:</strong> Data for FY 2023-2024 is still being loaded into our database. 
+              </p>
+              <button
+                onClick={() => setSelectedFinYear('2024-2025')}
+                className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all text-sm font-medium"
+              >
+                Switch to FY 2024-2025 (Available Now)
+              </button>
+            </div>
+          )}
+          
           <button
             onClick={() => router.back()}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all cursor-pointer"
@@ -256,16 +292,64 @@ function DashboardContent() {
                   </span>
                 )}
               </p>
+              {/* Data Source Indicator */}
+              {dashboardData.metadata.data_source && (
+                <div className="mt-1">
+                  {dashboardData.metadata.data_source === 'database' ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z"/>
+                        <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z"/>
+                        <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z"/>
+                      </svg>
+                      Our Database
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">
+                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd"/>
+                      </svg>
+                      External API (data.gov.in)
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </div>
-          <Link href="/help">
-            <button className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all font-medium flex items-center gap-2 cursor-pointer">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
-              Help | मदद
-            </button>
-          </Link>
+          <div className="flex items-center gap-3">
+            {/* Financial Year Dropdown */}
+            <div className="relative">
+              <label htmlFor="fin-year" className="block text-xs font-bold text-gray-700 mb-1">
+                वित्तीय वर्ष | Financial Year
+              </label>
+              <select
+                id="fin-year"
+                value={selectedFinYear}
+                onChange={handleFinYearChange}
+                disabled={isLoadingFY}
+                className="px-4 py-2 bg-white border-2 border-blue-300 rounded-lg font-medium text-gray-900 hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {AVAILABLE_FY.map((fy) => (
+                  <option key={fy.value} value={fy.value}>
+                    {fy.label} {!fy.inDB && '(API)'}
+                  </option>
+                ))}
+              </select>
+              {isLoadingFY && (
+                <div className="absolute right-3 top-9">
+                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                </div>
+              )}
+            </div>
+            <Link href="/help">
+              <button className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all font-medium flex items-center gap-2 cursor-pointer">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+                Help | मदद
+              </button>
+            </Link>
+          </div>
         </div>
         
         {/* Breadcrumb */}

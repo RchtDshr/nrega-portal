@@ -228,24 +228,7 @@ export default function DistrictFinder() {
           </div>
         </div>
 
-        {/* Bottom Info Cards */}
-        <div className="grid md:grid-cols-2 gap-6 mt-10">
-          <div className="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-l-4 border-blue-500">
-            <h3 className="font-bold text-gray-900 mb-2 text-xl">Quick Access</h3>
-            <p className="text-sm text-blue-700 mb-3 font-semibold">त्वरित पहुँच</p>
-            <p className="text-sm text-gray-600">
-              Get instant access to employment records and project details
-            </p>
-          </div>
-
-          <div className="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-pointer border-l-4 border-orange-500">
-            <h3 className="font-bold text-gray-900 mb-2 text-xl">Transparent Data</h3>
-            <p className="text-sm text-blue-700 mb-3 font-semibold">पारदर्शी डेटा</p>
-            <p className="text-sm text-gray-600">
-              View authentic and up-to-date information for your region
-            </p>
-          </div>
-        </div>
+        
       </main>
 
       {/* Footer */}
