@@ -1,8 +1,101 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const router = useRouter();
+  const [locationStatus, setLocationStatus] = useState<"loading" | "detected" | "error" | "denied">("loading");
+  const [detectedLocation, setDetectedLocation] = useState<{ district: string; state: string; districtCode: string } | null>(null);
+
+  useEffect(() => {
+    // Auto-detect location on page load
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const { latitude, longitude } = position.coords;
+          
+          try {
+            // Reverse geocode to get district
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10`
+            );
+            const data = await response.json();
+            
+            const district = data.address?.county || data.address?.state_district || data.address?.city;
+            const state = data.address?.state;
+
+            if (district && state) {
+              // Fetch district code from API
+              const statesRes = await fetch("/api/states");
+              const statesData = await statesRes.json();
+              
+              // Check if data array exists (API returns {success: true, data: []})
+              if (!statesData || !statesData.data || !Array.isArray(statesData.data)) {
+                console.error("Invalid states data:", statesData);
+                setLocationStatus("error");
+                return;
+              }
+
+              const stateData = statesData.data.find((s: any) => 
+                s.state_name.toLowerCase().includes(state.toLowerCase()) || 
+                state.toLowerCase().includes(s.state_name.toLowerCase())
+              );
+
+              if (stateData) {
+                const districtsRes = await fetch(`/api/districts/${stateData.state_code}`);
+                const districtsData = await districtsRes.json();
+                
+                // Check if data array exists (API returns {success: true, data: []})
+                if (!districtsData || !districtsData.data || !Array.isArray(districtsData.data)) {
+                  console.error("Invalid districts data:", districtsData);
+                  setLocationStatus("error");
+                  return;
+                }
+
+                const districtData = districtsData.data.find((d: any) =>
+                  d.district_name.toLowerCase().includes(district.toLowerCase()) ||
+                  district.toLowerCase().includes(d.district_name.toLowerCase())
+                );
+
+                if (districtData) {
+                  setDetectedLocation({
+                    district: districtData.district_name,
+                    state: stateData.state_name,
+                    districtCode: districtData.district_code
+                  });
+                  setLocationStatus("detected");
+                } else {
+                  setLocationStatus("error");
+                }
+              } else {
+                setLocationStatus("error");
+              }
+            } else {
+              setLocationStatus("error");
+            }
+          } catch (error) {
+            console.error("Error detecting location:", error);
+            setLocationStatus("error");
+          }
+        },
+        (error) => {
+          console.error("Geolocation error:", error);
+          setLocationStatus(error.code === 1 ? "denied" : "error");
+        }
+      );
+    } else {
+      setLocationStatus("error");
+    }
+  }, []);
+
+  const handleViewDashboard = () => {
+    if (detectedLocation) {
+      router.push(`/dashboard?districtCode=${detectedLocation.districtCode}&districtName=${encodeURIComponent(detectedLocation.district)}&stateName=${encodeURIComponent(detectedLocation.state)}`);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -58,14 +151,42 @@ export default function Home() {
             </p>
             
             <div className="grid md:grid-cols-2 gap-3">
-              <Link href="/auto-detect">
-                <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3c-.46-4.17-3.77-7.48-7.94-7.94V1h-2v2.06C6.83 3.52 3.52 6.83 3.06 11H1v2h2.06c.46 4.17 3.77 7.48 7.94 7.94V23h2v-2.06c4.17-.46 7.48-3.77 7.94-7.94H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+              {/* Auto-detected location button */}
+              {locationStatus === "loading" && (
+                <div className="md:col-span-2 bg-blue-50 border border-blue-200 py-3 px-4 flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
-                  Auto-Detect Location | स्वचालित पता लगाएं
+                  <span className="text-sm text-blue-700 font-semibold">Detecting your location... | स्थान का पता लगाया जा रहा है...</span>
+                </div>
+              )}
+              
+              {locationStatus === "detected" && detectedLocation && (
+                <button 
+                  onClick={handleViewDashboard}
+                  className="md:col-span-2 bg-green-600 hover:bg-green-700 text-white py-3 px-4 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                  <div className="text-left">
+                    <div className="font-bold">See Dashboard for {detectedLocation.district}, {detectedLocation.state}</div>
+                    <div className="text-xs text-green-100">{detectedLocation.district}, {detectedLocation.state} के लिए डैशबोर्ड देखें</div>
+                  </div>
                 </button>
-              </Link>
+              )}
+
+              {(locationStatus === "error" || locationStatus === "denied") && (
+                <div className="md:col-span-2 bg-yellow-50 border border-yellow-300 py-2 px-4 text-center">
+                  <p className="text-sm text-yellow-800">
+                    {locationStatus === "denied" 
+                      ? "Location access denied. Please select manually below. | स्थान पहुँच अस्वीकृत। कृपया नीचे मैन्युअल रूप से चुनें।"
+                      : "Could not detect location. Please select manually below. | स्थान का पता नहीं लगा सका। कृपया नीचे मैन्युअल रूप से चुनें।"}
+                  </p>
+                </div>
+              )}
+
               <Link href="/district-finder">
                 <button className="w-full border border-green-600 text-green-700 hover:bg-green-50 py-2.5 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -82,14 +203,7 @@ export default function Home() {
                   Compare Districts | तुलना करें
                 </button>
               </Link>
-              <Link href="/help">
-                <button className="w-full bg-green-600 hover:bg-green-700 text-white py-2.5 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                  </svg>
-                  Help & Guide | मदद
-                </button>
-              </Link>
+              
             </div>
           </div>
         </div>

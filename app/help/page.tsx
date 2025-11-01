@@ -8,7 +8,6 @@ export default function HelpPage() {
 
   const metrics = [
     {
-      emoji: "👨‍👩‍👧‍👦",
       titleEn: "Families Worked",
       titleHi: "काम मिला परिवारों की संख्या",
       descEn: "How many families got work under MGNREGA in your district. More families = better!",
@@ -17,7 +16,6 @@ export default function HelpPage() {
       color: "blue"
     },
     {
-      emoji: "📅",
       titleEn: "Person Days",
       titleHi: "व्यक्ति-दिवस",
       descEn: "Total days of employment given. 1 person working 100 days = 100 person-days.",
@@ -26,7 +24,6 @@ export default function HelpPage() {
       color: "purple"
     },
     {
-      emoji: "💰",
       titleEn: "On-Time Payments",
       titleHi: "समय पर भुगतान",
       descEn: "Percentage of wages paid within 15 days. Higher is better!",
@@ -35,7 +32,6 @@ export default function HelpPage() {
       color: "green"
     },
     {
-      emoji: "₹",
       titleEn: "Total Expenditure",
       titleHi: "कुल खर्च",
       descEn: "Total money spent on wages and materials in your district.",
@@ -44,7 +40,6 @@ export default function HelpPage() {
       color: "orange"
     },
     {
-      emoji: "✅",
       titleEn: "Completed Works",
       titleHi: "पूरे हुए काम",
       descEn: "Number of projects that are finished. Roads, ponds, schools etc.",
@@ -53,7 +48,6 @@ export default function HelpPage() {
       color: "green"
     },
     {
-      emoji: "🔧",
       titleEn: "Ongoing Works",
       titleHi: "चल रहे काम",
       descEn: "Number of projects currently in progress.",
@@ -62,7 +56,6 @@ export default function HelpPage() {
       color: "yellow"
     },
     {
-      emoji: "🎯",
       titleEn: "100-Day Completion",
       titleHi: "100-दिन पूर्णता",
       descEn: "Percentage of families who got full 100 days of work (MGNREGA guarantees 100 days).",
@@ -71,7 +64,6 @@ export default function HelpPage() {
       color: "blue"
     },
     {
-      emoji: "👩",
       titleEn: "Women Participation",
       titleHi: "महिला भागीदारी",
       descEn: "What percentage of work went to women workers.",
@@ -80,7 +72,6 @@ export default function HelpPage() {
       color: "pink"
     },
     {
-      emoji: "🤝",
       titleEn: "SC/ST Participation",
       titleHi: "SC/ST भागीदारी",
       descEn: "Percentage of work given to Scheduled Caste and Scheduled Tribe communities.",
@@ -92,37 +83,37 @@ export default function HelpPage() {
 
   const getColorClasses = (color: string): string => {
     const colors: Record<string, string> = {
-      blue: "from-blue-500 to-blue-600 border-blue-300",
-      purple: "from-purple-500 to-purple-600 border-purple-300",
-      green: "from-green-500 to-green-600 border-green-300",
-      orange: "from-orange-500 to-orange-600 border-orange-300",
-      yellow: "from-yellow-500 to-yellow-600 border-yellow-300",
-      pink: "from-pink-500 to-pink-600 border-pink-300"
+      blue: "bg-white border-l-4 border-blue-600",
+      purple: "bg-white border-l-4 border-purple-600",
+      green: "bg-white border-l-4 border-green-600",
+      orange: "bg-white border-l-4 border-orange-600",
+      yellow: "bg-white border-l-4 border-yellow-500",
+      pink: "bg-white border-l-4 border-pink-600"
     };
     return colors[color] || colors.blue;
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-orange-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-linear-to-r from-blue-600 to-blue-700 text-white py-6 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <header className="bg-white border-b-4 border-green-600 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+            <div className="w-10 h-10 bg-green-600 flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Help & Guide</h1>
-              <p className="text-blue-100 text-sm">मदद और मार्गदर्शन</p>
+              <h1 className="text-base font-bold text-blue-900">Help & Guide</h1>
+              <p className="text-green-700 text-xs font-medium">मदद और मार्गदर्शन</p>
             </div>
           </div>
           <button
             onClick={() => router.back()}
-            className="px-5 py-2.5 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition-all shadow-md hover:shadow-lg flex items-center gap-2 font-medium cursor-pointer"
+            className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back (पीछे जाएं)
@@ -131,95 +122,98 @@ export default function HelpPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         
         {/* Introduction */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-blue-200">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-linear-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-4xl">📖</span>
+        <div className="bg-white border border-gray-200 shadow-sm p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 bg-blue-600 flex items-center justify-center">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-gray-900">What is MGNREGA?</h2>
-              <p className="text-xl text-blue-600 font-semibold">मनरेगा क्या है?</p>
+              <h2 className="text-xl font-bold text-gray-900">What is MGNREGA?</h2>
+              <p className="text-sm text-blue-600 font-semibold">मनरेगा क्या है?</p>
             </div>
           </div>
-          <div className="space-y-4 text-lg">
+          <div className="space-y-3 text-sm">
             <p className="text-gray-700 leading-relaxed">
               <strong className="text-blue-700">MGNREGA</strong> (Mahatma Gandhi National Rural Employment Guarantee Act) is a government program that <strong>guarantees 100 days of paid work</strong> to every rural household that wants to work.
             </p>
             <p className="text-gray-700 leading-relaxed">
               <strong className="text-blue-700">मनरेगा</strong> (महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी अधिनियम) एक सरकारी कार्यक्रम है जो काम चाहने वाले हर ग्रामीण परिवार को <strong>100 दिनों के भुगतान किए गए काम की गारंटी</strong> देता है।
             </p>
-            <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg mt-6">
-              <p className="text-gray-800 font-semibold">
-                💡 <strong>Simple:</strong> If you live in a village and need work, the government will give you work for 100 days and pay you for it!
+            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mt-4">
+              <p className="text-gray-800 font-medium text-sm">
+                <strong>Simple:</strong> If you live in a village and need work, the government will give you work for 100 days and pay you for it!
               </p>
-              <p className="text-gray-800 font-semibold mt-2">
-                💡 <strong>सरल:</strong> अगर आप गाँव में रहते हैं और काम चाहते हैं, तो सरकार आपको 100 दिनों का काम देगी और उसके लिए पैसे भी देगी!
+              <p className="text-gray-800 font-medium text-sm mt-2">
+                <strong>सरल:</strong> अगर आप गाँव में रहते हैं और काम चाहते हैं, तो सरकार आपको 100 दिनों का काम देगी और उसके लिए पैसे भी देगी!
               </p>
             </div>
           </div>
         </div>
 
         {/* How to Use This Portal */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-orange-200">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-linear-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-4xl">🚀</span>
+        <div className="bg-white border border-gray-200 shadow-sm p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 bg-green-700 flex items-center justify-center">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-gray-900">How to Use This Portal?</h2>
-              <p className="text-xl text-orange-600 font-semibold">इस पोर्टल का उपयोग कैसे करें?</p>
+              <h2 className="text-xl font-bold text-gray-900">How to Use This Portal?</h2>
+              <p className="text-sm text-green-700 font-semibold">इस पोर्टल का उपयोग कैसे करें?</p>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-blue-50 p-6 rounded-xl border-2 border-blue-300">
-              <div className="text-5xl mb-4">1️⃣</div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Select Your District</h3>
-              <p className="text-gray-700 mb-2">अपना जिला चुनें</p>
-              <p className="text-sm text-gray-600">Choose your state and district from the dropdown menu</p>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="bg-blue-50 p-4 border border-blue-300">
+              <div className="w-8 h-8 bg-blue-700 flex items-center justify-center text-white font-bold mb-2">1</div>
+              <h3 className="text-sm font-bold text-gray-900 mb-1">Select Your District</h3>
+              <p className="text-xs text-gray-700 mb-1">अपना जिला चुनें</p>
+              <p className="text-xs text-gray-600">Choose your state and district from the dropdown menu</p>
             </div>
-            <div className="bg-green-50 p-6 rounded-xl border-2 border-green-300">
-              <div className="text-5xl mb-4">2️⃣</div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">View Dashboard</h3>
-              <p className="text-gray-700 mb-2">डैशबोर्ड देखें</p>
-              <p className="text-sm text-gray-600">See all the numbers and charts about your district&apos;s performance</p>
+            <div className="bg-green-50 p-4 border border-green-300">
+              <div className="w-8 h-8 bg-green-700 flex items-center justify-center text-white font-bold mb-2">2</div>
+              <h3 className="text-sm font-bold text-gray-900 mb-1">View Dashboard</h3>
+              <p className="text-xs text-gray-700 mb-1">डैशबोर्ड देखें</p>
+              <p className="text-xs text-gray-600">See all the numbers and charts about your district&apos;s performance</p>
             </div>
-            <div className="bg-purple-50 p-6 rounded-xl border-2 border-purple-300">
-              <div className="text-5xl mb-4">3️⃣</div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Compare Districts</h3>
-              <p className="text-gray-700 mb-2">जिलों की तुलना करें</p>
-              <p className="text-sm text-gray-600">Compare your district with other districts to see how it&apos;s doing</p>
+            <div className="bg-blue-50 p-4 border border-blue-300">
+              <div className="w-8 h-8 bg-blue-700 flex items-center justify-center text-white font-bold mb-2">3</div>
+              <h3 className="text-sm font-bold text-gray-900 mb-1">Compare Districts</h3>
+              <p className="text-xs text-gray-700 mb-1">जिलों की तुलना करें</p>
+              <p className="text-xs text-gray-600">Compare your district with other districts to see how it&apos;s doing</p>
             </div>
           </div>
         </div>
 
         {/* Understanding the Numbers */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-purple-200">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-16 h-16 bg-linear-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-4xl">📊</span>
+        <div className="bg-white border border-gray-200 shadow-sm p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 bg-blue-700 flex items-center justify-center">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-gray-900">Understanding the Numbers</h2>
-              <p className="text-xl text-purple-600 font-semibold">संख्याओं को समझना</p>
+              <h2 className="text-xl font-bold text-gray-900">Understanding the Numbers</h2>
+              <p className="text-sm text-blue-700 font-semibold">संख्याओं को समझना</p>
             </div>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-3">
             {metrics.map((metric, index) => (
-              <div key={index} className={`bg-linear-to-r ${getColorClasses(metric.color)} rounded-xl p-6 text-white shadow-lg`}>
-                <div className="flex items-start gap-4">
-                  <div className="text-6xl">{metric.emoji}</div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold mb-2">{metric.titleEn}</h3>
-                    <p className="text-lg font-semibold mb-3 opacity-90">{metric.titleHi}</p>
-                    <div className="bg-white/20 backdrop-blur-sm rounded-lg p-4 space-y-2">
-                      <p className="text-sm leading-relaxed">{metric.descEn}</p>
-                      <p className="text-sm leading-relaxed">{metric.descHi}</p>
-                      <p className="text-xs mt-3 bg-white/30 rounded px-3 py-2 font-semibold">{metric.example}</p>
-                    </div>
+              <div key={index} className={`${getColorClasses(metric.color)} p-4 shadow-sm border border-gray-200`}>
+                <div className="flex-1">
+                  <h3 className="text-base font-bold mb-1 text-gray-900">{metric.titleEn}</h3>
+                  <p className="text-sm font-semibold mb-2 text-gray-700">{metric.titleHi}</p>
+                  <div className="bg-gray-50 p-3 space-y-1 border border-gray-200">
+                    <p className="text-xs leading-relaxed text-gray-700">{metric.descEn}</p>
+                    <p className="text-xs leading-relaxed text-gray-700">{metric.descHi}</p>
+                    <p className="text-xs mt-2 bg-blue-50 border border-blue-200 px-2 py-1 font-medium text-gray-800">{metric.example}</p>
                   </div>
                 </div>
               </div>
@@ -228,44 +222,46 @@ export default function HelpPage() {
         </div>
 
         {/* Common Questions */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-green-200">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="w-16 h-16 bg-linear-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-4xl">❓</span>
+        <div className="bg-white border border-gray-200 shadow-sm p-6">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 bg-green-700 flex items-center justify-center">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-gray-900">Common Questions</h2>
-              <p className="text-xl text-green-600 font-semibold">आम सवाल</p>
+              <h2 className="text-xl font-bold text-gray-900">Common Questions</h2>
+              <p className="text-sm text-green-700 font-semibold">आम सवाल</p>
             </div>
           </div>
-          <div className="space-y-4">
-            <div className="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-500">
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Q: What does &quot;Good&quot; performance mean?</h3>
-              <p className="text-gray-700">A: Higher numbers for families worked, person days, completed works, and on-time payments are good. Higher percentages for women, SC/ST participation and 100-day completion are also good!</p>
+          <div className="space-y-3">
+            <div className="bg-blue-50 p-4 border-l-2 border-blue-700">
+              <h3 className="font-semibold text-sm text-gray-900 mb-1">Q: What does &quot;Good&quot; performance mean?</h3>
+              <p className="text-xs text-gray-700">A: Higher numbers for families worked, person days, completed works, and on-time payments are good. Higher percentages for women, SC/ST participation and 100-day completion are also good!</p>
             </div>
-            <div className="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500">
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Q: &quot;अच्छा&quot; प्रदर्शन का क्या मतलब है?</h3>
-              <p className="text-gray-700">A: काम मिले परिवार, व्यक्ति-दिवस, पूरे हुए काम, और समय पर भुगतान की ज्यादा संख्या अच्छी है। महिला, SC/ST भागीदारी और 100-दिन पूर्णता का ज्यादा प्रतिशत भी अच्छा है!</p>
+            <div className="bg-green-50 p-4 border-l-2 border-green-700">
+              <h3 className="font-semibold text-sm text-gray-900 mb-1">Q: &quot;अच्छा&quot; प्रदर्शन का क्या मतलब है?</h3>
+              <p className="text-xs text-gray-700">A: काम मिले परिवार, व्यक्ति-दिवस, पूरे हुए काम, और समय पर भुगतान की ज्यादा संख्या अच्छी है। महिला, SC/ST भागीदारी और 100-दिन पूर्णता का ज्यादा प्रतिशत भी अच्छा है!</p>
             </div>
-            <div className="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Q: How often is data updated?</h3>
-              <p className="text-gray-700">A: The data is updated monthly by the Government of India. This portal fetches the latest data from data.gov.in regularly.</p>
+            <div className="bg-blue-50 p-4 border-l-2 border-blue-700">
+              <h3 className="font-semibold text-sm text-gray-900 mb-1">Q: How often is data updated?</h3>
+              <p className="text-xs text-gray-700">A: The data is updated monthly by the Government of India. This portal fetches the latest data from data.gov.in regularly.</p>
             </div>
           </div>
         </div>
 
         {/* Call to Action */}
-        <div className="bg-linear-to-r from-blue-600 to-blue-700 rounded-2xl shadow-2xl p-10 text-center text-white">
-          <h2 className="text-3xl font-bold mb-4">Ready to Check Your District?</h2>
-          <p className="text-xl mb-6">अपने जिले की जाँच करने के लिए तैयार हैं?</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="bg-blue-700 border border-gray-200 shadow-sm p-6 text-center text-white">
+          <h2 className="text-xl font-bold mb-2">Ready to Check Your District?</h2>
+          <p className="text-sm mb-4">अपने जिले की जाँच करने के लिए तैयार हैं?</p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/district-finder">
-              <button className="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer">
+              <button className="px-6 py-2.5 bg-white text-blue-600 font-semibold text-sm hover:bg-gray-100 transition-colors cursor-pointer">
                 Select District | जिला चुनें
               </button>
             </Link>
             <Link href="/">
-              <button className="px-8 py-4 bg-orange-500 text-white rounded-xl font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer">
+              <button className="px-6 py-2.5 bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition-colors cursor-pointer">
                 Go to Homepage | मुखपृष्ठ पर जाएं
               </button>
             </Link>
@@ -274,17 +270,17 @@ export default function HelpPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-linear-to-r from-blue-900 to-blue-800 text-white py-8 mt-16 shadow-2xl">
+      <footer className="bg-blue-900 text-white py-6 mt-12 border-t-4 border-green-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-white/20 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 3.6v8.72c0 4.33-2.99 8.38-8 9.5-5.01-1.12-8-5.17-8-9.5V7.78l8-3.6z"/>
               </svg>
             </div>
             <div className="text-center">
-              <p className="font-bold text-lg">© भारत सरकार | Government of India</p>
-              <p className="text-sm text-blue-200">Ministry of Rural Development</p>
+              <p className="font-semibold text-sm">© भारत सरकार | Government of India</p>
+              <p className="text-xs text-blue-200">Ministry of Rural Development</p>
             </div>
           </div>
         </div>

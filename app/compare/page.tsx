@@ -220,21 +220,21 @@ export default function ComparePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] gap-8 items-center">
             {/* District 1 Selection */}
-            <div className="bg-white rounded-xl shadow-lg p-6 border-2 border-blue-200 hover:border-blue-400 transition-all">
+            <div className="bg-white border border-gray-200 shadow-sm p-6">
               <div className="flex items-center justify-center mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md">
-                  <span className="text-white text-xl font-black">1</span>
+                <div className="w-10 h-10 bg-blue-700 flex items-center justify-center">
+                  <span className="text-white text-base font-bold">1</span>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-blue-700 text-center mb-4 pb-3 border-b-2 border-blue-200">
+              <h3 className="text-base font-bold text-blue-700 text-center mb-4 pb-2 border-b border-gray-200">
                 First District | पहला जिला
               </h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-gray-700 font-bold mb-2 text-sm uppercase tracking-wide">State | राज्य</label>
+                  <label className="block text-gray-700 font-semibold mb-2 text-sm">State | राज्य</label>
                   <select
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 font-medium shadow-sm hover:border-blue-400 transition-all cursor-pointer"
+                    className="w-full px-3 py-2 border border-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 text-sm cursor-pointer"
                     value={selectedState1}
                     onChange={(e) => {
                       setSelectedState1(e.target.value);
@@ -252,9 +252,9 @@ export default function ComparePage() {
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-bold mb-2 text-sm uppercase tracking-wide">District | जिला</label>
+                  <label className="block text-gray-700 font-semibold mb-2 text-sm">District | जिला</label>
                   <select
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 bg-white text-gray-900 font-medium disabled:text-gray-400 shadow-sm hover:border-blue-400 transition-all cursor-pointer disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 border border-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 bg-white text-gray-900 text-sm disabled:text-gray-400 cursor-pointer disabled:cursor-not-allowed"
                     value={selectedDistrict1}
                     onChange={(e) => setSelectedDistrict1(e.target.value)}
                     disabled={!selectedState1}
@@ -270,34 +270,29 @@ export default function ComparePage() {
               </div>
             </div>
 
-            {/* VS Separator - Enhanced */}
+            {/* VS Separator */}
             <div className="flex items-center justify-center px-4">
-              <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 rounded-2xl flex items-center justify-center shadow-2xl transform hover:scale-110 transition-all duration-300 border-4 border-white">
-                  <span className="text-white text-3xl font-black tracking-wider">VS</span>
-                </div>
-                {/* Decorative elements */}
-                <div className="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full animate-pulse"></div>
-                <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-blue-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+              <div className="w-16 h-16 bg-green-700 flex items-center justify-center border-2 border-blue-900">
+                <span className="text-white text-2xl font-bold">VS</span>
               </div>
             </div>
 
             {/* District 2 Selection */}
-            <div className="bg-white rounded-xl shadow-lg p-6 border-2 border-orange-200 hover:border-orange-400 transition-all">
+            <div className="bg-white border border-gray-200 shadow-sm p-6">
               <div className="flex items-center justify-center mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center shadow-md">
-                  <span className="text-white text-xl font-black">2</span>
+                <div className="w-10 h-10 bg-blue-700 flex items-center justify-center">
+                  <span className="text-white text-base font-bold">2</span>
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-orange-700 text-center mb-4 pb-3 border-b-2 border-orange-200">
+              <h3 className="text-base font-bold text-blue-700 text-center mb-4 pb-2 border-b border-gray-200">
                 Second District | दूसरा जिला
               </h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-gray-700 font-bold mb-2 text-sm uppercase tracking-wide">State | राज्य</label>
+                  <label className="block text-gray-700 font-semibold mb-2 text-sm">State | राज्य</label>
                   <select
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white text-gray-900 font-medium shadow-sm hover:border-orange-400 transition-all cursor-pointer"
+                    className="w-full px-3 py-2 border border-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 text-sm cursor-pointer"
                     value={selectedState2}
                     onChange={(e) => {
                       setSelectedState2(e.target.value);
@@ -315,9 +310,9 @@ export default function ComparePage() {
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-bold mb-2 text-sm uppercase tracking-wide">District | जिला</label>
+                  <label className="block text-gray-700 font-semibold mb-2 text-sm">District | जिला</label>
                   <select
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 disabled:bg-gray-100 bg-white text-gray-900 font-medium disabled:text-gray-400 shadow-sm hover:border-orange-400 transition-all cursor-pointer disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 border border-gray-200 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 bg-white text-gray-900 text-sm disabled:text-gray-400 cursor-pointer disabled:cursor-not-allowed"
                     value={selectedDistrict2}
                     onChange={(e) => setSelectedDistrict2(e.target.value)}
                     disabled={!selectedState2}
@@ -339,7 +334,7 @@ export default function ComparePage() {
             <button
               onClick={handleCompare}
               disabled={!selectedDistrict1 || !selectedDistrict2 || loading}
-              className="px-10 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-orange-600 text-white rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 cursor-pointer"
+              className="px-8 py-3 bg-green-700 text-white font-semibold text-sm shadow-sm hover:bg-green-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-3">
@@ -358,8 +353,8 @@ export default function ComparePage() {
 
         {/* Error Message */}
         {error && (
-          <div className="bg-red-50 border-2 border-red-300 rounded-xl p-6 text-center">
-            <p className="text-red-700 font-bold text-lg">{error}</p>
+          <div className="bg-red-50 border border-red-300 p-4 text-center">
+            <p className="text-red-700 font-semibold text-sm">{error}</p>
           </div>
         )}
 
@@ -368,132 +363,127 @@ export default function ComparePage() {
           <>
             {/* District Headers with VS Badge */}
             <div className="grid grid-cols-[1fr,auto,1fr] gap-6 items-center">
-              <div className="bg-linear-to-br from-blue-500 to-blue-600 text-white rounded-2xl p-8 shadow-2xl transform hover:scale-105 transition-all">
+              <div className="bg-blue-700 text-white p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
-                    <span className="text-2xl font-black text-white">1</span>
+                  <div className="w-10 h-10 bg-white/20 flex items-center justify-center">
+                    <span className="text-lg font-bold text-white">1</span>
                   </div>
                   <div>
-                    <h3 className="text-3xl font-black">{compareData.district1.district_name}</h3>
-                    <p className="text-blue-100 font-semibold">{compareData.district1.state_name}</p>
+                    <h3 className="text-xl font-bold">{compareData.district1.district_name}</h3>
+                    <p className="text-blue-100 text-sm">{compareData.district1.state_name}</p>
                   </div>
                 </div>
-                <div className="bg-white/10 rounded-lg p-3 backdrop-blur-sm">
-                  <p className="text-sm text-blue-100">📅 Data Period</p>
-                  <p className="text-white font-bold">{compareData.district1.month} {compareData.district1.fin_year}</p>
+                <div className="bg-white/10 p-2">
+                  <p className="text-xs text-blue-100">📅 Data Period</p>
+                  <p className="text-white text-sm font-semibold">{compareData.district1.month} {compareData.district1.fin_year}</p>
                 </div>
               </div>
 
               {/* VS Badge - Centered */}
               <div className="flex items-center justify-center">
-                <div className="relative">
-                  <div className="w-24 h-24 bg-linear-to-br from-orange-500 via-red-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-2xl transform hover:rotate-12 transition-all duration-300 border-4 border-white">
-                    <span className="text-white text-4xl font-black tracking-wider">VS</span>
-                  </div>
-                  <div className="absolute -top-3 -right-3 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg">
-                    <span className="text-xl">⚡</span>
-                  </div>
+                <div className="w-20 h-20 bg-green-700 flex items-center justify-center border-2 border-blue-900">
+                  <span className="text-white text-3xl font-bold">VS</span>
                 </div>
               </div>
 
-              <div className="bg-linear-to-br from-orange-500 to-orange-600 text-white rounded-2xl p-8 shadow-2xl transform hover:scale-105 transition-all">
+              <div className="bg-blue-700 text-white p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
-                    <span className="text-2xl font-black text-white">2</span>
+                  <div className="w-10 h-10 bg-white/20 flex items-center justify-center">
+                    <span className="text-lg font-bold text-white">2</span>
                   </div>
                   <div>
-                    <h3 className="text-3xl font-black">{compareData.district2.district_name}</h3>
-                    <p className="text-orange-100 font-semibold">{compareData.district2.state_name}</p>
+                    <h3 className="text-xl font-bold">{compareData.district2.district_name}</h3>
+                    <p className="text-blue-100 text-sm">{compareData.district2.state_name}</p>
                   </div>
                 </div>
-                <div className="bg-white/10 rounded-lg p-3 backdrop-blur-sm">
-                  <p className="text-sm text-orange-100">📅 Data Period</p>
-                  <p className="text-white font-bold">{compareData.district2.month} {compareData.district2.fin_year}</p>
+                <div className="bg-white/10 p-2">
+                  <p className="text-xs text-blue-100">📅 Data Period</p>
+                  <p className="text-white text-sm font-semibold">{compareData.district2.month} {compareData.district2.fin_year}</p>
                 </div>
               </div>
             </div>
 
             {/* Key Metrics Comparison - Side by Side */}
-            <div className="bg-linear-to-br from-white to-gray-50 rounded-2xl shadow-2xl p-8 border-2 border-gray-200">
-              <div className="text-center mb-8">
-                <h3 className="text-3xl font-black text-gray-900 mb-2">
+            <div className="bg-white border border-gray-200 shadow-sm p-6">
+              <div className="text-center mb-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-1">
                   Key Performance Indicators
                 </h3>
-                <p className="text-xl text-gray-600 font-bold">मुख्य प्रदर्शन संकेतक</p>
+                <p className="text-sm text-gray-600">मुख्य प्रदर्शन संकेतक</p>
               </div>
               
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {/* Families Worked */}
-                <div className="bg-white rounded-xl shadow-lg p-6 border-2 border-blue-100 hover:shadow-xl transition-all">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <span className="text-2xl">👨‍👩‍👧‍👦</span>
+                <div className="bg-white border border-gray-200 shadow-sm p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 bg-blue-100 flex items-center justify-center">
+                        <span className="text-base">👨‍👩‍👧‍👦</span>
                       </div>
                       <div>
-                        <h4 className="text-lg font-bold text-gray-900">Families Worked</h4>
-                        <p className="text-sm text-gray-600">परिवार काम किया</p>
+                        <h4 className="text-sm font-semibold text-gray-900">Families Worked</h4>
+                        <p className="text-xs text-gray-600">परिवार काम किया</p>
                       </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district1.district_name}</p>
-                      <p className="text-2xl font-black text-blue-700">{Number(compareData.district1.families_worked).toLocaleString('en-IN')}</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-blue-50 p-3 border-l-2 border-blue-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district1.district_name}</p>
+                      <p className="text-lg font-bold text-blue-700">{Number(compareData.district1.families_worked).toLocaleString('en-IN')}</p>
                     </div>
-                    <div className="bg-orange-50 rounded-lg p-4 border-l-4 border-orange-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district2.district_name}</p>
-                      <p className="text-2xl font-black text-orange-700">{Number(compareData.district2.families_worked).toLocaleString('en-IN')}</p>
+                    <div className="bg-blue-50 p-3 border-l-2 border-blue-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district2.district_name}</p>
+                      <p className="text-lg font-bold text-blue-700">{Number(compareData.district2.families_worked).toLocaleString('en-IN')}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Person Days */}
-                <div className="bg-white rounded-xl shadow-lg p-6 border-2 border-purple-100 hover:shadow-xl transition-all">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                        <span className="text-2xl">📅</span>
+                <div className="bg-white border border-gray-200 shadow-sm p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 bg-green-100 flex items-center justify-center">
+                        <span className="text-base">📅</span>
                       </div>
                       <div>
-                        <h4 className="text-lg font-bold text-gray-900">Person Days Generated</h4>
-                        <p className="text-sm text-gray-600">व्यक्ति-दिवस उत्पन्न</p>
+                        <h4 className="text-sm font-semibold text-gray-900">Person Days Generated</h4>
+                        <p className="text-xs text-gray-600">व्यक्ति-दिवस उत्पन्न</p>
                       </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district1.district_name}</p>
-                      <p className="text-2xl font-black text-blue-700">{Number(compareData.district1.total_person_days).toLocaleString('en-IN')}</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-green-50 p-3 border-l-2 border-green-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district1.district_name}</p>
+                      <p className="text-lg font-bold text-green-700">{Number(compareData.district1.total_person_days).toLocaleString('en-IN')}</p>
                     </div>
-                    <div className="bg-orange-50 rounded-lg p-4 border-l-4 border-orange-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district2.district_name}</p>
-                      <p className="text-2xl font-black text-orange-700">{Number(compareData.district2.total_person_days).toLocaleString('en-IN')}</p>
+                    <div className="bg-green-50 p-3 border-l-2 border-green-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district2.district_name}</p>
+                      <p className="text-lg font-bold text-green-700">{Number(compareData.district2.total_person_days).toLocaleString('en-IN')}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Expenditure */}
-                <div className="bg-white rounded-xl shadow-lg p-6 border-2 border-green-100 hover:shadow-xl transition-all">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                        <span className="text-2xl">💰</span>
+                <div className="bg-white border border-gray-200 shadow-sm p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 bg-blue-100 flex items-center justify-center">
+                        <span className="text-base">💰</span>
                       </div>
                       <div>
-                        <h4 className="text-lg font-bold text-gray-900">Total Expenditure</h4>
-                        <p className="text-sm text-gray-600">कुल खर्च</p>
+                        <h4 className="text-sm font-semibold text-gray-900">Total Expenditure</h4>
+                        <p className="text-xs text-gray-600">कुल खर्च</p>
                       </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district1.district_name}</p>
-                      <p className="text-2xl font-black text-blue-700">{formatNumber(Number(compareData.district1.total_expenditure))}</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="bg-blue-50 p-3 border-l-2 border-blue-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district1.district_name}</p>
+                      <p className="text-lg font-bold text-blue-700">{formatNumber(Number(compareData.district1.total_expenditure))}</p>
                     </div>
-                    <div className="bg-orange-50 rounded-lg p-4 border-l-4 border-orange-500">
-                      <p className="text-xs text-gray-600 font-semibold mb-1">{compareData.district2.district_name}</p>
-                      <p className="text-2xl font-black text-orange-700">{formatNumber(Number(compareData.district2.total_expenditure))}</p>
+                    <div className="bg-blue-50 p-3 border-l-2 border-blue-700">
+                      <p className="text-xs text-gray-600 mb-1">{compareData.district2.district_name}</p>
+                      <p className="text-lg font-bold text-blue-700">{formatNumber(Number(compareData.district2.total_expenditure))}</p>
                     </div>
                   </div>
                 </div>
