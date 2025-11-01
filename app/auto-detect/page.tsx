@@ -562,7 +562,7 @@ export default function AutoDetect() {
                 {showNearbyChoice && nearbyOptions.length > 0 && (
                   <div className="mt-6 space-y-4">
                     <div className="bg-white rounded-lg p-4 border-2 border-green-300">
-                      <p className="font-bold text-green-700 mb-2">📍 Nearest District Found:</p>
+                      <p className="font-bold text-green-700 mb-2"> Nearest District Found:</p>
                       <p className="text-xl font-black text-green-900">{nearbyOptions[0].district_name}</p>
                       <p className="text-sm text-gray-600 mt-1">
                         {Math.round(nearbyOptions[0].similarity * 100)}% match with your location
