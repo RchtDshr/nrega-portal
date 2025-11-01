@@ -122,11 +122,11 @@ export default function Home() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <div className="bg-white border-l-4 border-green-600 shadow-sm mb-6 p-6">
-          <h1 className="text-2xl font-bold text-blue-900 mb-2">स्वागत है | Welcome</h1>
+          <h1 className="text-2xl font-bold text-blue-900 mb-2">नमस्कार | Greetings</h1>
           <h2 className="text-base text-gray-800 font-semibold mb-1">
-            Mahatma Gandhi National Rural Employment Guarantee Act
+            Rural Employment Guarantee Scheme - Performance Monitoring Portal
           </h2>
-          <p className="text-sm text-gray-600">महात्मा गांधी राष्ट्रीय ग्रामीण रोजगार गारंटी अधिनियम</p>
+          <p className="text-sm text-gray-600">ग्रामीण रोजगार गारंटी योजना - प्रदर्शन निगरानी पोर्टल</p>
         </div>
 
         {/* Main Card */}
@@ -137,17 +137,17 @@ export default function Home() {
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
               </svg>
               <div>
-                <h3 className="font-semibold text-base">Access District Performance Data</h3>
-                <p className="text-xs text-green-100">जिला प्रदर्शन डेटा तक पहुँचें</p>
+                <h3 className="font-semibold text-base">View District-Level Analytics</h3>
+                <p className="text-xs text-green-100">जिला-स्तर विश्लेषण देखें</p>
               </div>
             </div>
           </div>
           <div className="p-6">
             <p className="text-center text-gray-700 text-sm mb-1">
-              Track MGNREGA performance metrics including employment, payments, and work completion
+              Monitor employment generation, wage disbursement, and project implementation across districts
             </p>
             <p className="text-center text-gray-600 text-xs mb-6">
-              रोजगार, भुगतान और कार्य पूर्णता सहित मनरेगा प्रदर्शन मेट्रिक्स को ट्रैक करें
+              जिलों में रोजगार सृजन, मजदूरी वितरण और परियोजना कार्यान्वयन की निगरानी करें
             </p>
             
             <div className="grid md:grid-cols-2 gap-3">
