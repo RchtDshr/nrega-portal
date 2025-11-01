@@ -449,26 +449,26 @@ export default function AutoDetect() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-orange-50 flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Header */}
-      <header className="bg-linear-to-r from-blue-600 to-blue-700 text-white py-6 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <header className="bg-white border-b-4 border-green-600 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+            <div className="w-10 h-10 bg-green-600 flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">MGNREGA Report</h1>
-              <p className="text-blue-100 text-sm">Auto Detection</p>
+              <h1 className="text-base font-bold text-blue-900">MGNREGA Report</h1>
+              <p className="text-green-700 text-xs font-medium">Auto Detection</p>
             </div>
           </div>
           <button
             onClick={() => router.back()}
-            className="px-5 py-2.5 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition-all shadow-md hover:shadow-lg flex items-center gap-2 font-medium cursor-pointer"
+            className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back (पीछे जाएं)
@@ -476,68 +476,68 @@ export default function AutoDetect() {
         </div>
       </header>
 
-      {/* Orange gradient line */}
-      <div className="h-1.5 bg-linear-to-r from-orange-500 to-orange-600 shadow-md"></div>
+      {/* Green border line */}
+      <div className="h-1 bg-green-600"></div>
 
       {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
+      <main className="flex-1 flex items-center justify-center px-4 py-8">
         <div className="max-w-2xl w-full text-center">
           {/* Title */}
-          <h2 className="text-4xl font-bold text-blue-900 mb-3 animate-fade-in">
+          <h2 className="text-2xl font-bold text-blue-900 mb-2 animate-fade-in">
             {status === "detecting" && "Finding your location..."}
             {status === "found" && "Location Detected!"}
             {status === "loading" && "Loading Dashboard..."}
             {status === "error" && "Location Detection Failed"}
           </h2>
-          <p className="text-2xl text-blue-600 mb-4 font-semibold">
+          <p className="text-base text-blue-600 mb-3 font-semibold">
             {status === "detecting" && "आपका स्थान ढूंढा जा रहा है..."}
             {status === "found" && "स्थान मिल गया!"}
             {status === "loading" && "डैशबोर्ड लोड हो रहा है..."}
             {status === "error" && "स्थान का पता लगाना विफल"}
           </p>
           {detectedLocation && status !== "error" && (
-            <p className="text-xl text-green-600 font-bold mb-12 bg-green-50 py-3 px-6 rounded-lg inline-block border-2 border-green-300">
+            <p className="text-sm text-green-600 font-bold mb-8 bg-green-50 py-2 px-4 inline-block border border-green-300">
               📍 {detectedLocation}
             </p>
           )}
           {!detectedLocation && status !== "error" && <div className="mb-12"></div>}
 
           {/* Search Icon with Animation */}
-          <div className="flex justify-center mb-12">
+          <div className="flex justify-center mb-8">
             <div className="relative">
-              {/* Multiple pulsing shadow effects */}
+              {/* Pulsing shadow effects */}
               {(status === "detecting" || status === "loading") && (
                 <>
-                  <div className="absolute inset-0 bg-blue-400 rounded-full opacity-30 animate-ping"></div>
-                  <div className="absolute inset-0 bg-orange-400 rounded-full opacity-20 animate-ping" style={{ animationDelay: '500ms' }}></div>
+                  <div className="absolute inset-0 bg-green-400 opacity-30 animate-ping"></div>
+                  <div className="absolute inset-0 bg-blue-400 opacity-20 animate-ping" style={{ animationDelay: '500ms' }}></div>
                 </>
               )}
               
               {/* Main circle */}
-              <div className={`relative w-40 h-40 rounded-full flex items-center justify-center shadow-2xl ${
-                status === "found" ? "bg-linear-to-br from-green-500 to-green-600" : 
-                status === "loading" ? "bg-linear-to-br from-purple-500 to-purple-600" :
-                status === "error" ? "bg-linear-to-br from-red-500 to-red-600" :
-                "bg-linear-to-br from-blue-500 to-blue-600"
+              <div className={`relative w-32 h-32 flex items-center justify-center shadow-sm ${
+                status === "found" ? "bg-green-600" : 
+                status === "loading" ? "bg-blue-600" :
+                status === "error" ? "bg-red-600" :
+                "bg-green-600"
               }`}>
                 {status === "detecting" && (
-                  <svg className="w-20 h-20 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                  <svg className="w-16 h-16 text-white animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 )}
                 {status === "found" && (
-                  <svg className="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={3}>
+                  <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 )}
                 {status === "loading" && (
-                  <svg className="w-20 h-20 text-white animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                  <svg className="w-16 h-16 text-white animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
                 )}
                 {status === "error" && (
-                  <svg className="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+                  <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 )}
@@ -546,8 +546,8 @@ export default function AutoDetect() {
           </div>
 
           {/* Info Box */}
-          <div className={`max-w-xl mx-auto rounded-2xl border-2 p-8 shadow-xl mb-10 ${
-            status === "error" || showNearbyChoice ? "bg-yellow-50 border-yellow-300" : "bg-white border-orange-300"
+          <div className={`max-w-xl mx-auto border p-6 shadow-sm mb-6 ${
+            status === "error" || showNearbyChoice ? "bg-yellow-50 border-yellow-300" : "bg-white border-gray-200"
           }`}>
             {error ? (
               <>
@@ -582,22 +582,22 @@ export default function AutoDetect() {
                       </div>
                     )}
                     
-                    <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                    <div className="flex flex-col sm:flex-row gap-2 mt-4">
                       <button
                         onClick={() => handleNearbyChoice(true)}
-                        className="flex-1 px-6 py-4 bg-linear-to-r from-green-500 to-green-600 text-white rounded-xl font-bold hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer"
+                        className="flex-1 px-4 py-3 bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors cursor-pointer text-sm"
                       >
                         ✅ Show {nearbyOptions[0].district_name} Data
                         <br />
-                        <span className="text-sm font-normal">{nearbyOptions[0].district_name} का डेटा दिखाएं</span>
+                        <span className="text-xs font-normal">{nearbyOptions[0].district_name} का डेटा दिखाएं</span>
                       </button>
                       <button
                         onClick={() => handleNearbyChoice(false)}
-                        className="flex-1 px-6 py-4 bg-white border-2 border-orange-500 text-orange-600 rounded-xl font-bold hover:bg-orange-50 transition-all transform hover:scale-105 cursor-pointer"
+                        className="flex-1 px-4 py-3 bg-white border border-blue-600 text-blue-700 font-semibold hover:bg-blue-50 transition-colors cursor-pointer text-sm"
                       >
                         🔍 Select Manually
                         <br />
-                        <span className="text-sm font-normal">मैन्युअल रूप से चुनें</span>
+                        <span className="text-xs font-normal">मैन्युअल रूप से चुनें</span>
                       </button>
                     </div>
                   </div>
@@ -605,12 +605,12 @@ export default function AutoDetect() {
               </>
             ) : (
               <>
-                <p className="text-blue-700 text-lg mb-3 font-bold">
+                <p className="text-blue-700 text-base mb-2 font-bold">
                   {status === "detecting" && "Please wait while we detect your location..."}
                   {status === "found" && "Successfully detected your location!"}
                   {status === "loading" && "Loading your district dashboard..."}
                 </p>
-                <p className="text-blue-600 text-base font-semibold">
+                <p className="text-blue-600 text-sm font-semibold">
                   {status === "detecting" && "कृपया प्रतीक्षा करें जब हम आपका स्थान निर्धारित करते हैं..."}
                   {status === "found" && "सफलतापूर्वक आपका स्थान निर्धारित किया!"}
                   {status === "loading" && "आपका जिला डैशबोर्ड लोड हो रहा है..."}
@@ -621,27 +621,27 @@ export default function AutoDetect() {
 
           {/* Loading Dots */}
           {(status === "detecting" || status === "loading") && (
-            <div className="flex justify-center gap-3">
-              <div className="w-4 h-4 bg-orange-500 rounded-full animate-bounce shadow-lg" style={{ animationDelay: '0ms' }}></div>
-              <div className="w-4 h-4 bg-blue-500 rounded-full animate-bounce shadow-lg" style={{ animationDelay: '150ms' }}></div>
-              <div className="w-4 h-4 bg-orange-500 rounded-full animate-bounce shadow-lg" style={{ animationDelay: '300ms' }}></div>
+            <div className="flex justify-center gap-2">
+              <div className="w-3 h-3 bg-green-600 animate-bounce" style={{ animationDelay: '0ms' }}></div>
+              <div className="w-3 h-3 bg-blue-600 animate-bounce" style={{ animationDelay: '150ms' }}></div>
+              <div className="w-3 h-3 bg-green-600 animate-bounce" style={{ animationDelay: '300ms' }}></div>
             </div>
           )}
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="bg-linear-to-r from-blue-900 to-blue-800 text-white py-8 mt-auto shadow-2xl">
+      <footer className="bg-blue-900 text-white py-6 mt-auto border-t-4 border-green-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="w-8 h-8 bg-white/20 flex items-center justify-center">
+              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
               </svg>
             </div>
             <div className="text-center">
-              <p className="font-bold text-lg">© भारत सरकार | Government of India</p>
-              <p className="text-sm text-blue-200">Ministry of Rural Development</p>
+              <p className="font-semibold text-sm">© भारत सरकार | Government of India</p>
+              <p className="text-xs text-blue-200">Ministry of Rural Development</p>
             </div>
           </div>
         </div>

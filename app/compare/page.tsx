@@ -179,26 +179,26 @@ export default function ComparePage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-orange-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-linear-to-r from-blue-600 to-blue-700 text-white py-6 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <header className="bg-white border-b-4 border-green-600 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+            <div className="w-10 h-10 bg-green-600 flex items-center justify-center">
               <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Compare Districts</h1>
-              <p className="text-blue-100 text-sm">जिलों की तुलना करें</p>
+              <h1 className="text-base font-bold text-blue-900">Compare Districts</h1>
+              <p className="text-green-700 text-xs font-medium">जिलों की तुलना करें</p>
             </div>
           </div>
           <button
             onClick={() => router.back()}
-            className="px-5 py-2.5 bg-white text-blue-600 rounded-lg hover:bg-blue-50 transition-all shadow-md hover:shadow-lg flex items-center gap-2 font-medium cursor-pointer"
+            className="px-3 py-1.5 bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center gap-1.5 text-sm font-semibold cursor-pointer"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back (पीछे जाएं)
@@ -207,15 +207,15 @@ export default function ComparePage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         
         {/* Selection Panel */}
-        <div className="bg-linear-to-br from-white to-blue-50 rounded-2xl shadow-2xl p-8 border-2 border-blue-100">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-2">
+        <div className="bg-white border border-gray-200 shadow-sm p-6">
+          <div className="text-center mb-6">
+            <h2 className="text-xl font-bold text-gray-900 mb-1">
               Select Two Districts to Compare
             </h2>
-            <p className="text-lg text-gray-600 font-semibold">तुलना के लिए दो जिले चुनें</p>
+            <p className="text-sm text-gray-600 font-medium">तुलना के लिए दो जिले चुनें</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] gap-8 items-center">
