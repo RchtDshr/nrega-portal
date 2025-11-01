@@ -28,8 +28,8 @@ export async function GET(){
       `)
 
       // Cache the result
-      await cache.set(cacheKey, result.rows, CACHE_TTL);
-      console.log(`✅ Cached states list (TTL: ${CACHE_TTL}s)`);
+      await cache.set(cacheKey, result.rows, 22000);
+      console.log(`✅ Cached states list (TTL: 22000s)`);
 
       return NextResponse.json({
         success: true,

@@ -122,7 +122,7 @@ export default function Home() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <div className="bg-white border-l-4 border-green-600 shadow-sm mb-6 p-6">
-          <h1 className="text-2xl font-bold text-blue-900 mb-2">नमस्कार | Greetings</h1>
+          <h1 className="text-2xl font-bold text-blue-900 mb-2">Greetings | नमस्कार </h1>
           <h2 className="text-base text-gray-800 font-semibold mb-1">
             Rural Employment Guarantee Scheme - Performance Monitoring Portal
           </h2>
