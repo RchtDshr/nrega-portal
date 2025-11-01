@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/data/postgres";
+import { cache, cacheKeys } from "@/data/redis";
 
 // Financial years stored in our DB
 const DB_FINANCIAL_YEARS = ['2024-2025', '2023-2024'];
+
+// Cache TTL settings (in seconds)
+const CACHE_TTL = {
+  DB_DATA: 3600,        // 1 hour for DB data (recent data)
+  API_DATA: 86400,      // 24 hours for API data (historical data, changes less frequently)
+  STATE_AVERAGE: 7200,  // 2 hours for state averages
+};
 
 // Helper to check if FY is in our DB
 function isFinYearInDB(finYear: string): boolean {
@@ -167,6 +175,21 @@ export async function GET(
     const { searchParams } = new URL(request.url);
     const requestedFinYear = searchParams.get('fin_year') || '2024-2025'; // Default to latest
     
+    // Try to get from Redis cache first
+    const cacheKey = cacheKeys.dashboardData(districtCode, requestedFinYear);
+    const cachedData = await cache.get(cacheKey);
+    
+    if (cachedData) {
+      console.log(`✅ Cache HIT for district ${districtCode}, FY ${requestedFinYear}`);
+      return NextResponse.json({
+        success: true,
+        data: cachedData,
+        cached: true,
+      });
+    }
+    
+    console.log(`❌ Cache MISS for district ${districtCode}, FY ${requestedFinYear}`);
+    
     let latestKpis, historicalData, stateAverageData;
     let dataSource = 'database';
     
@@ -307,22 +330,30 @@ export async function GET(
       stateAverageData = await fetchStateAveragesFromAPI(latestKpis.state_code, requestedFinYear);
     }
 
+    // Prepare response data
+    const responseData = {
+      latestKpis: latestKpis,
+      historicalData: historicalData,
+      stateAverageData: stateAverageData,
+      metadata: {
+        financial_year: requestedFinYear,
+        district_months_available: historicalData.length,
+        state_months_available: stateAverageData.length,
+        data_source: dataSource,
+        note: dataSource === 'database' 
+          ? `Data from our database for FY ${requestedFinYear}` 
+          : `Data fetched from data.gov.in API for FY ${requestedFinYear}`
+      }
+    };
+
+    // Cache the response
+    const ttl = dataSource === 'database' ? CACHE_TTL.DB_DATA : CACHE_TTL.API_DATA;
+    await cache.set(cacheKey, responseData, ttl);
+    console.log(`✅ Cached data for district ${districtCode}, FY ${requestedFinYear} (TTL: ${ttl}s)`);
+
     return NextResponse.json({
       success: true,
-      data: {
-        latestKpis: latestKpis,
-        historicalData: historicalData,
-        stateAverageData: stateAverageData,
-        metadata: {
-          financial_year: requestedFinYear,
-          district_months_available: historicalData.length,
-          state_months_available: stateAverageData.length,
-          data_source: dataSource,
-          note: dataSource === 'database' 
-            ? `Data from our database for FY ${requestedFinYear}` 
-            : `Data fetched from data.gov.in API for FY ${requestedFinYear}`
-        }
-      },
+      data: responseData,
     });
   } catch (error: unknown) {
     console.error("Error fetching dashboard data:", error);

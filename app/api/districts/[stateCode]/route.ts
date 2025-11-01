@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/data/postgres";
+import { cache, cacheKeys } from "@/data/redis";
+
+const CACHE_TTL = 7200; // 2 hours - districts list doesn't change often
 
 export async function GET(
   request: Request, 
@@ -8,6 +11,21 @@ export async function GET(
   try {
     // ✅ Await params before accessing properties
     const { stateCode } = await params;
+    
+    // Try cache first
+    const cacheKey = cacheKeys.districts(stateCode);
+    const cachedDistricts = await cache.get(cacheKey);
+    
+    if (cachedDistricts) {
+      console.log(`✅ Cache HIT for districts of state ${stateCode}`);
+      return NextResponse.json({
+        success: true,
+        data: cachedDistricts,
+        cached: true,
+      });
+    }
+    
+    console.log(`❌ Cache MISS for districts of state ${stateCode}`);
     
     const result = await pool.query(
       `
@@ -18,6 +36,10 @@ export async function GET(
       `,
       [stateCode]
     );
+
+    // Cache the result
+    await cache.set(cacheKey, result.rows, CACHE_TTL);
+    console.log(`✅ Cached districts for state ${stateCode} (TTL: ${CACHE_TTL}s)`);
 
     return NextResponse.json({
       success: true,
